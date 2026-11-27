@@ -10,7 +10,7 @@
   "plugins": [
     {
       "name": "tote",
-      "source": "./plugins/tote",
+      "source": "./",
       "description": "Find products and deals for your sizes and taste, check if a sale is real, save items to lists, and set price alerts.",
       "keywords": [
         "shopping",
