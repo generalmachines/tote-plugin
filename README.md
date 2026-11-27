@@ -41,6 +41,10 @@ gemini extensions install https://github.com/generalmachines/tote-plugin
 
 On the first Tote tool call (or via `/mcp auth tote`), Gemini CLI opens Tote's sign-in page in your browser (OAuth). No API keys or personal links are stored in this extension.
 
+## Add to Grok Bot
+
+One tap from the listing: [grok-bot.directory/apps/tote](https://grok-bot.directory/apps/tote). It adds Tote's connector and all 8 skills to your bot. Or open your bot > **General** > **Bot's connectors** > **Add**, choose a custom connector of type **Remote HTTPS** with `https://tote.machinecommerce.co/mcp`, and sign in with Tote.
+
 ## Use with claude.ai, ChatGPT, or Gemini
 
 Add Tote's plain remote MCP connector URL directly in any supported client:
@@ -49,7 +53,7 @@ Add Tote's plain remote MCP connector URL directly in any supported client:
 https://tote.machinecommerce.co/mcp
 ```
 
-- **claude.ai (web, desktop, mobile):** Open **Settings** > **Connectors** > **Add custom connector**, enter `https://tote.machinecommerce.co/mcp`, and sign in with Tote.
+- **claude.ai (web, desktop, mobile):** Open **Plugins** in the sidebar, add a custom connector with `https://tote.machinecommerce.co/mcp`, and sign in with Tote.
 - **ChatGPT and Gemini:** Add `https://tote.machinecommerce.co/mcp` as a custom MCP connector and sign in with Tote when prompted.
 
 ## Included skills and commands
