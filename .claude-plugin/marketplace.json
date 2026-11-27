@@ -1,0 +1,17 @@
+{
+  "name": "machine-commerce",
+  "owner": {
+    "name": "Machine Commerce",
+    "url": "https://tote.machinecommerce.co"
+  },
+  "metadata": {
+    "description": "Shopping tools and skills from Machine Commerce"
+  },
+  "plugins": [
+    {
+      "name": "tote",
+      "source": "./plugins/tote",
+      "description": "AI shopping sidekick with saved sizes, 90-day price checks, real deal drops, local flyers, promo codes, and verified store links."
+    }
+  ]
+}

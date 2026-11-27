@@ -1,0 +1,23 @@
+{
+  "name": "tote",
+  "displayName": "Tote",
+  "version": "1.0.0",
+  "description": "AI shopping sidekick with saved sizes and preferences, 90-day price history, real deal drops, local flyers, promo codes, and verified store links.",
+  "author": {
+    "name": "Machine Commerce",
+    "url": "https://tote.machinecommerce.co"
+  },
+  "homepage": "https://tote.machinecommerce.co",
+  "repository": "https://github.com/generalmachines/tote-plugin",
+  "license": "MIT",
+  "icon": "./.claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://tote.machinecommerce.co/privacy",
+  "termsOfServiceUrl": "https://tote.machinecommerce.co/terms",
+  "keywords": [
+    "shopping",
+    "deals",
+    "price-check",
+    "gifts",
+    "mcp"
+  ]
+}
