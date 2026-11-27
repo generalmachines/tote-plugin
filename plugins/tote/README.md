@@ -1,12 +1,16 @@
 # Tote for Claude Code
 
-Tote is a free AI shopping sidekick built by [Machine Commerce](https://tote.machinecommerce.co). This plugin connects Claude to Tote's remote MCP server (`https://tote.machinecommerce.co/mcp`) and adds 7 shopping skills plus 4 slash commands so Claude shops cleanly without re-asking your sizes or falling for fake discounts.
+Find deals that fit your sizes and taste, check if a sale is real, and save items or price alerts right from your AI.
+
+Tote remembers your sizes and taste so your AI finds products and deals that fit you. It checks 90 days of price history to tell you if a sale is real, and lets you save items to lists or set Deal Watch alerts. Tote is free and never buys or pays, so you always check out yourself.
+
+This plugin connects Claude to Tote's remote MCP server (`https://tote.machinecommerce.co/mcp`) and adds 7 shopping skills plus 4 slash commands. Built by [Machine Commerce](https://tote.machinecommerce.co).
 
 ## What it does
 
 - Remembers your sizes, fit notes, liked and avoided brands, budget habits, country, postal code, friends and family cards, wishlists, and past picks.
 - Checks today's store prices against 90-day usual prices and lows so you can spot real sales vs inflated "was" prices.
-- Surfaces live deal drops, local weekly store flyers (with ZIP or postal code), and store promo codes across US, UK, Germany, Canada, and Australia.
+- Finds live deal drops and store promo codes across the US, UK, Germany, Canada, and Australia.
 - Compares 2 to 8 products across Tote and live web search, then makes one clear pick with its trade-off.
 - Re-checks live price, stock, size, and return rules before handing you the store link.
 - Runs quiet Deal Watch alerts for items you want to wait on.
@@ -52,7 +56,7 @@ https://tote.machinecommerce.co/mcp
 - `deal-hunting`: Black Friday, Cyber Monday, live deal drops, local flyers, untested promo codes, and Deal Watch targets.
 - `gift-planning`: recipient memory, budgets, arrival dates, avoiding repeats, and named gift lists.
 - `sizes-and-fit`: saved sizes, width codes, brand fit notes, and variant stock verification.
-- `checkout-handoff`: live offer re-check, verified store link, and recording whether you bought or returned it.
+- `checkout-handoff`: live offer re-check, the store link, and recording whether you bought or returned it.
 
 ### Slash commands
 

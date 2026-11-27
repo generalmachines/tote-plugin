@@ -1,6 +1,10 @@
 # Tote
 
-[Tote](https://tote.machinecommerce.co) is your AI shopping memory and sidekick. This repository installs as a Claude Code plugin (7 shopping skills plus 4 slash commands) or a Gemini CLI extension, connecting your CLI to Tote's remote MCP server so it remembers your sizes and preferences, checks 90-day price history, surfaces real deal drops and local flyers, and verifies store links before you buy.
+[Tote](https://tote.machinecommerce.co): Find deals that fit your sizes and taste, check if a sale is real, and save items or price alerts right from your AI.
+
+Tote remembers your sizes and taste so your AI finds products and deals that fit you. It checks 90 days of price history to tell you if a sale is real, and lets you save items to lists or set Deal Watch alerts. Tote is free and never buys or pays, so you always check out yourself.
+
+This repository installs as a Claude Code plugin (7 shopping skills plus 4 slash commands) or a Gemini CLI extension, connecting your AI to Tote's remote MCP server.
 
 ## Install in Claude Code
 

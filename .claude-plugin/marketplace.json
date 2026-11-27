@@ -5,13 +5,22 @@
     "url": "https://tote.machinecommerce.co"
   },
   "metadata": {
-    "description": "Shopping tools and skills from Machine Commerce"
+    "description": "Tote: shopping skills and connector for your AI, from Machine Commerce"
   },
   "plugins": [
     {
       "name": "tote",
       "source": "./plugins/tote",
-      "description": "AI shopping sidekick with saved sizes, 90-day price checks, real deal drops, local flyers, promo codes, and verified store links."
+      "description": "Find products and deals for your sizes and taste, check if a sale is real, save items to lists, and set price alerts.",
+      "keywords": [
+        "shopping",
+        "deals",
+        "price-tracking",
+        "price-history",
+        "price-alerts",
+        "wishlists",
+        "product-search"
+      ]
     }
   ]
 }

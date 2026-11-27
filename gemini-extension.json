@@ -1,7 +1,7 @@
 {
   "name": "tote",
   "version": "1.0.0",
-  "description": "AI shopping sidekick with saved sizes and preferences, 90-day price history, real deal drops, local flyers, promo codes, and verified store links.",
+  "description": "Find products and deals for your sizes and taste, check if a sale is real, save items to lists, and set price alerts.",
   "mcpServers": {
     "tote": {
       "type": "http",
