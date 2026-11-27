@@ -60,7 +60,7 @@ https://tote.machinecommerce.co/mcp
 
 ### Skills (trigger automatically when shopping)
 
-- `tote-setup`: connects Tote in Claude, Claude Code, Gemini CLI, Cursor, Codex, ChatGPT, or Grok Bot when its tools are missing.
+- `tote-setup`: when Tote isn't connected, reads [ONBOARDING.md](ONBOARDING.md) and walks you through connecting it in your app.
 - `tote-shopping`: umbrella shopping workflow (context first, search wide, check together, save quietly, verified buy link last).
 - `price-check`: checks whether a quoted price or pasted link is a real deal against 90-day history, seller, condition, landed cost, and returns.
 - `compare-and-pick`: compares 2 to 8 products side by side and makes one clear pick with its trade-off.
@@ -89,6 +89,8 @@ Tote stores only the shopping details you share or save:
 Tote never sees your other chats, source code, login credentials, or payment cards. Tote takes no pay-to-rank fees from stores, and you can view, edit, or delete everything at [tote.machinecommerce.co](https://tote.machinecommerce.co). See the [Privacy Policy](https://tote.machinecommerce.co/privacy) for full details.
 
 ## Links
+
+- Setup steps for every app: [ONBOARDING.md](ONBOARDING.md)
 
 - Website: [tote.machinecommerce.co](https://tote.machinecommerce.co)
 - Privacy Policy: [tote.machinecommerce.co/privacy](https://tote.machinecommerce.co/privacy)
