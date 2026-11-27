@@ -17,7 +17,15 @@ Give the shopper only the steps for the app they are using right now.
   ```
 - **Codex CLI:** run `codex mcp add tote --url https://tote.machinecommerce.co/mcp`, then `codex mcp login tote`.
 - **Grok Bot:** one tap: [Add to Grok Bot](https://grok-bot.directory/apps/tote). Or by hand: open the bot > **General** > **Bot's connectors** > **Add** > custom connector. Name **Tote**, type **Remote HTTPS**, server URL `https://tote.machinecommerce.co/mcp`, leave headers and Client ID empty, click **Add plugin**, and sign in.
-- **ChatGPT and other apps:** add a custom connector (remote MCP server) with the URL `https://tote.machinecommerce.co/mcp` and sign in with Tote when asked.
+- **ChatGPT:** open **Plugins** in the sidebar > **Add** > **Add custom MCP server**. Name **Tote**, Server URL `https://tote.machinecommerce.co/mcp` (keep the `/mcp`), Authentication **OAuth**, then sign in with Tote.
+- **Any other AI app:** add a remote MCP server with the URL `https://tote.machinecommerce.co/mcp` and sign in with Tote when asked. If the app takes a JSON config:
+  ```json
+  { "mcpServers": { "tote": { "type": "http", "url": "https://tote.machinecommerce.co/mcp" } } }
+  ```
+  For apps that only run local servers:
+  ```json
+  { "mcpServers": { "tote": { "command": "npx", "args": ["-y", "mcp-remote", "https://tote.machinecommerce.co/mcp"] } } }
+  ```
 
 If you can add connectors yourself (for example, Grok Bot), add `https://tote.machinecommerce.co/mcp` as a custom connector named `tote` and ask the shopper to tap sign in once.
 
