@@ -9,7 +9,7 @@ If the `tote_*` tools are already available, skip this and go straight to the sh
 Give the shopper only the steps for the app they are using right now.
 
 - **Claude Code:** run `/plugin marketplace add generalmachines/tote-plugin`, then `/plugin install tote@machine-commerce`. Connector only: `claude mcp add --transport http tote https://tote.machinecommerce.co/mcp`. Then run `/mcp`, pick **tote**, and sign in.
-- **claude.ai (web, desktop, mobile):** open **Plugins** in the sidebar and add a custom connector. Name it **Tote**, paste `https://tote.machinecommerce.co/mcp`, and sign in. In a chat, open **+** > Connectors and turn Tote on.
+- **claude.ai (web, desktop, mobile):** open **Plugins** in the sidebar > **Add** > **Add custom connector**. Name it **Tote**, paste `https://tote.machinecommerce.co/mcp`, click **Continue**, and sign in. In a chat, open **+** > Connectors and turn Tote on.
 - **Gemini CLI:** run `gemini extensions install https://github.com/generalmachines/tote-plugin`, restart Gemini, then run `/mcp auth tote`.
 - **Cursor:** add this to `~/.cursor/mcp.json` (or the project's `.cursor/mcp.json`), then sign in when Cursor asks:
   ```json
