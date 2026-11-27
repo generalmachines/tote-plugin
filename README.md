@@ -54,6 +54,7 @@ https://tote.machinecommerce.co/mcp
 ```
 
 - **claude.ai (web, desktop, mobile):** Open **Plugins** in the sidebar, add a custom connector with `https://tote.machinecommerce.co/mcp`, and sign in with Tote.
+- **Claude app, full plugin with skills:** **Plugins** > **Add** > **Add marketplace** > `generalmachines/tote-plugin`, install **Tote**, then connect it on the plugin's **Connectors** tab.
 - **ChatGPT and Gemini:** Add `https://tote.machinecommerce.co/mcp` as a custom MCP connector and sign in with Tote when prompted.
 
 ## Included skills and commands
