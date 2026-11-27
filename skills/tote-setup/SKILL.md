@@ -26,7 +26,7 @@ Give the shopper only the steps for the app they are using right now.
 - **Grok Bot:** one tap: [Add to Grok Bot](https://grok-bot.directory/apps/tote). Or by hand: open the bot > **General** > **Bot's connectors** > **Add** > custom connector. Name **Tote**, type **Remote HTTPS**, server URL `https://tote.machinecommerce.co/mcp`, leave headers and Client ID empty, click **Add plugin**, and sign in.
 - **ChatGPT and other apps:** add a custom connector (remote MCP server) with the URL `https://tote.machinecommerce.co/mcp` and sign in with Tote when asked.
 
-Every shopper connects Tote in their own app or bot and signs in with their own Tote account. Never add Tote to a shared, team, or template bot on someone's behalf, and never reuse another person's sign-in.
+If you can add connectors yourself (for example, Grok Bot), add `https://tote.machinecommerce.co/mcp` as a custom connector named `tote` and ask the shopper to tap sign in once.
 
 ## After it connects
 
@@ -41,4 +41,3 @@ Keep helping with your own web search and store pages. Say once that Tote would 
 
 - Never ask for a password, API key, token, or a `?u=` link, and never paste one into chat.
 - Never sign in for the shopper. They tap sign in themselves.
-- Never set Tote up on a bot or workspace other people use. Each person signs in on their own.
