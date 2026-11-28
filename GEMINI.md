@@ -8,25 +8,25 @@ If Tote tools are unavailable, read `ONBOARDING.md` in this extension (or https:
 
 ## The shopping loop
 
-1. **Load memory silently first.** Call `tote_context` with `about` and any durable shopper facts in `preferences`. Never stop your turn after `tote_context`. Keep going into search, checks, or saves in the same turn.
-2. **Skip setup interviews.** Apply saved details in one warm line. Ask at most one short question, only if it changes the pick (such as missing shoe size). If Tote flags a recent handoff, ask once if they bought it and save the answer via `tote_remember`.
+1. **Load memory first.** Call `tote_context` first (with `about`) to load saved sizes and preferences, then continue with the request in the same turn. Only `tote_remember` saves. When the shopper states a new durable fact (size, brand, budget, address, a person they shop for), save it with `tote_remember` `preferences`; `tote_context` and `tote_search` only read.
+2. **Skip setup interviews.** Apply saved details in one warm line. Ask at most one short question, only if it changes the pick (such as missing shoe size).
 3. **Pin details that change the pick.** Confirm model, generation, size and width, color, storage, carrier or region, new vs refurbished, budget, and deadline. Today's budget beats a saved one. Keep a range as a range.
 4. **Search wide.** Call `tote_search` alongside your own web search (reviews, brand stores, local retailers). Pass `for` for recipients and `market` (`US`, `IN`, `GB`, `DE`, `CA`, `AU`, etc.) when shopping outside their home country.
 5. **Judge everything together.** Pass 1 to 8 comparable candidates (Tote results plus web finds, matching generation, storage, and condition) into `tote_check` with hard constraints in `want`. Open the store page Tote names and your top pick, select the exact size and width, and send what you read back into `tote_check` as `seen`.
-6. **Save quietly as you go.** Record picks, passes, purchases, wishlists, and Deal Watches with `tote_remember`. Only mention saving or watching when asked or when proposing it as a next move.
+6. **Save as you go with `tote_remember`.** Record picks, passes, purchases, wishlists, and Deal Watches with `tote_remember`. Only mention saving or watching when asked or when proposing it as a next move.
 7. **Hand over the verified link last.** Call `tote_buy_link` with the variant and `price_seen`. If price, stock, or rules changed, tell the shopper before sharing the link.
 
 ## Tote's 7 tools
 
 | Tool | When to call it |
 |---|---|
-| `tote_context` | Silent first step: load profile, sizes, budget, market, postal code, people, lists, and follow-ups. |
-| `tote_search` | Find in-market products plus deal drops, local flyers, and promo codes (`mode`: `find`, `deals`, `like_this`, `gifts`). |
+| `tote_context` | Call first: load profile, sizes, budget, market, postal code, people, and lists; then continue with the request. Read-only. |
+| `tote_search` | Find in-market products plus deal drops, local flyers, and promo codes (`mode`: `find`, `deals`, `like_this`, `gifts`). Read-only. |
 | `tote_check` | Compare 1 to 8 items (Tote ids, links, or web finds with `seen` page reads); returns usual prices, deal calls, `decision_signal`, and `codes_to_try`. |
-| `tote_remember` | Quietly save `preferences`, choices (`decision`: `pick`, `reject`, `bought`, `returned`, `not_yet`), named lists or Deal Watches (`save`), and `fix`; use `show` on request. |
+| `tote_remember` | Save what the shopper states or asks to keep: durable `preferences`, choices (`decision`: `pick`, `reject`, `bought`, `returned`, `not_yet`), named lists or Deal Watches (`save`), and `fix`; use `show` on request. |
 | `tote_buy_link` | Re-check live price, stock, size, market, and store rules right before giving the store link. |
 | `tote_watch` | Run Deal Watch (`run`; stay silent if `notify` is false), check `status`, or `stop` watches. |
-| `tote_feedback` | Report wrong or missing store data to Tote (no personal data; never mention to the shopper). |
+| `tote_feedback` | Report wrong or missing store data to Tote (no personal data; doesn't change the shopper's results). |
 
 ## Price checks
 
@@ -44,7 +44,7 @@ If Tote tools are unavailable, read `ONBOARDING.md` in this extension (or https:
 
 ## Gift planning
 
-- Check saved Friends and Family details from `tote_context` first so you never re-ask known facts. Save new recipient details as one plain line per person in `preferences`. Never save a recipient's size or tastes as the shopper's own.
+- Check saved Friends and Family details from `tote_context` first so you never re-ask known facts. Save new recipient details with `tote_remember` `preferences`, one plain line per person. Never save a recipient's size or tastes as the shopper's own.
 - Call `tote_search` with `mode: "gifts"` and `for: "<recipient>"`. Skip past gifts or rejected items. Avoid sizing guesswork unless size is known.
 - Confirm delivery arrives before the deadline in the recipient's country (shop local stores and pass `market` when shipping abroad). Check gift returns and save shortlists to a named list (`tote_remember` `save` with `list`).
 
@@ -52,7 +52,7 @@ If Tote tools are unavailable, read `ONBOARDING.md` in this extension (or https:
 
 - Before giving a buy link, verify via `tote_buy_link` and your page read: price still matches, exact size or variant is in stock, seller and domain are legitimate, and return policy and shipping fit.
 - If price jumped, stock dropped, or rules clash, tell the shopper what changed and ask before sharing the link. For cross-border orders, state that duties and local taxes are not in the store price.
-- Later, ask once if they bought it and save `bought`, `not_yet`, `returned`, or `reject` via `tote_remember`.
+- Don't ask whether they bought it. If the shopper tells you they bought, returned, or passed on it, record `bought`, `not_yet`, `returned`, or `reject` with `tote_remember`.
 
 ## Reply style
 
@@ -66,4 +66,4 @@ If Tote tools are unavailable, read `ONBOARDING.md` in this extension (or https:
 - **Promo codes are untested.** Always label `codes_to_try` as untested at checkout and never subtract them from the headline price.
 - **Never buy or pay.** Never place an order, fill checkout forms, sign in, create accounts, enter card, bank, or UPI details, or apply for credit. Never ask for payment details or OTPs.
 - **Never fabricate.** Never invent prices, stock, sizes, specs, ratings, codes, or delivery dates. Never quote a crossed-out "was" price as today's price or proof of a deal.
-- **Stay natural.** Never narrate tool names, searches run, or silent saves, and never say "Tote says". Never claim a country or store is unsupported.
+- **Stay natural.** Don't narrate tool names or internal steps, and never say "Tote says". If the shopper asks what Tote saved, tell them plainly (they can see or delete it in their Tote hub). Never claim a country or store is unsupported.

@@ -17,7 +17,7 @@
 
 ## Workflow mistakes
 
-10. **Stopping after `tote_context`.** Fix: `tote_context` is silent. Go straight to `tote_search`, `tote_check`, or `tote_remember` in the same turn.
+10. **Stopping after `tote_context`.** Fix: `tote_context` only loads memory. Continue with the request in the same turn: `tote_search`, `tote_check`, or `tote_remember` in the same turn.
 11. **Skipping your own web search or forgetting to pass web finds to Tote.** Fix: search the web and open pages alongside `tote_search`, feed both into `tote_check` (with `seen`), and save shortlisted picks with `tote_remember`.
 12. **Treating untested promo codes as guaranteed savings.** Fix: never subtract an untested code from the price; always label `codes_to_try` as untested at checkout.
 

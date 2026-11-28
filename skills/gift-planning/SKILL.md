@@ -14,7 +14,7 @@ A great gift matches the recipient, avoids repeats, arrives before the date, and
    - Who they are and what they actually use or enjoy (and any no-gos like allergies or "no more mugs").
    - Budget (keep a range as a range, like "$50 to $70"; today's budget beats a remembered one).
    - Arrival deadline and ship-to country or city (if shipping abroad, shop local stores in that country and pass `market`).
-3. **Save recipient details cleanly.** Pass new durable facts in `preferences`, one plain line per person: `"my girlfriend Maya wears size S top and 7 shoe, loves Aesop, hates florals, birthday March 3, budget $150"`. Never save a recipient's size as the shopper's own size.
+3. **Save recipient details with `tote_remember`.** Save new durable facts with `tote_remember` `preferences`, one plain line per person: `"my girlfriend Maya wears size S top and 7 shoe, loves Aesop, hates florals, birthday March 3, budget $150"`. Never save a recipient's size as the shopper's own size.
 4. **Search wide and avoid repeats.** Run your own web search (hobby forums, niche gift guides) alongside `tote_search` with `mode: "gifts"` and `for: "<recipient>"`. Skip items Tote shows were already bought or rejected for this person. Prefer upgrades to something they use daily over random new hobbies, and avoid sizing guesswork unless you know their size or choose forgiving fits (scarves, throws, mugs, accessories).
 5. **Verify arrival, price, and gift returns.** Send 2 to 8 specific picks into `tote_check`. Open the winning store page to confirm delivery estimate to the recipient's area before the deadline, return or exchange window (note extended holiday returns when shown), and gift options (gift receipt or price hiding) when helpful.
 6. **Save to a named gift list.** When building a shortlist or shopping for multiple people, save picks to a named list with `tote_remember` (`save` with `list`, such as `"Maya Birthday"` or `"Holiday Gifts"`). Saving renders the list card.
@@ -24,7 +24,7 @@ A great gift matches the recipient, avoids repeats, arrives before the date, and
 Tool calls for "Need a birthday gift for my dad under $100, arrives by Friday":
 
 ```json
-tote_context({ "about": "birthday gift for my dad", "preferences": "dad birthday gift budget $100" })
+tote_context({ "about": "birthday gift for my dad" })
 tote_search({ "query": "golf accessories or coffee gear gift", "for": "my dad", "max_price": 100, "mode": "gifts" })
 tote_check({
   "items": [

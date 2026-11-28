@@ -9,7 +9,7 @@ A real deal sits clearly below what this exact item usually sells for, at a trus
 
 ## Checklist (run in order)
 
-1. **Load context silently.** Call `tote_context` with `about` set to the product and any new durable facts in `preferences`. Keep going in the same turn.
+1. **Load memory first.** Call `tote_context` first (with `about` set to the product) to load saved sizes and preferences, then continue with the request in the same turn. If the shopper states a new durable fact, save it with `tote_remember` `preferences`.
 2. **Pin exact model and variant.** Confirm model number, generation, size, width, color, storage, carrier, and pack size. "AirPods Pro 2" is not "AirPods Pro 3"; a 128 GB price is not a 256 GB price.
 3. **Open the store page first.** Read the buy-box price for the selected variant, never "List", "Was", "MSRP", or "Compare at". Note conditions beside the plain price (member-only, clip coupon, cart-only, bank card offer).
 4. **Check landed cost and logistics.** Read shipping, free-shipping thresholds, handling or platform fees, oversized fees, delivery date if there is a deadline, and cross-border import duties if shipping from another country.

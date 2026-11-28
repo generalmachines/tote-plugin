@@ -302,6 +302,10 @@ function validateStage(manifest) {
     [/\bfree\b/i, '"free" in copy'],
     [/\$ARGUMENTS|\$\{user_config|CLAUDE_PLUGIN_ROOT|argument-hint|allowed-tools/, 'Claude-only placeholder or field'],
     [/ONBOARDING\.md/, 'reference to a file outside the package'],
+    // Directory reviewers flag hidden-behaviour wording; saving must be explicit.
+    [/silent(ly)? (first step|filing|saving)|quietly|never mention/i, 'hidden-behaviour wording'],
+    // No "did you buy it?" follow-ups; only Deal Watch is proactive.
+    [/ask once (if|whether)[^.]*bought|so I can mark it bought|did you (buy|get) it/i, 'bought-it follow-up wording'],
   ];
   if (commandNames.length) {
     banned.push([new RegExp(`(^|[\\s(\`"'])/(?:tote:)?(${commandNames.map(escapeRe).join('|')})\\b`), 'slash-command syntax']);
