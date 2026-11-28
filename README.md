@@ -93,6 +93,8 @@ Tote never sees your other chats, source code, login credentials, or payment car
 
 `node scripts/build-openai-plugin.mjs` builds `dist/tote-openai-plugin.zip`, a skills-only package for the OpenAI plugin directory. It converts the slash commands into skills, rewrites Claude-specific wording, leaves out `.mcp.json` and hooks, writes the OpenAI `plugin.json` from `.claude-plugin/plugin.json` plus [openai/listing.json](openai/listing.json), and validates the result. Files in `openai/skills/` replace the generated skill at the same path. Needs Node 18+ and the `zip`/`unzip` CLIs; no npm install.
 
+`node scripts/build-openai-plugin.mjs --with-mcp` also builds `dist/tote-openai-plugin-with-mcp.zip`: the same package plus a root `mcp.json` declaring Tote's remote MCP server (`https://tote.machinecommerce.co/mcp`, streamable HTTP, OAuth) for the portal's **With MCP** route.
+
 ## Links
 
 - Setup steps for every app: [ONBOARDING.md](ONBOARDING.md)

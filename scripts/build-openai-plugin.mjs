@@ -3,7 +3,12 @@
 // OpenAI plugin directory (ChatGPT and Codex), generated from this repo's
 // Claude plugin sources. The Claude originals are never edited.
 //
-// Usage: node scripts/build-openai-plugin.mjs
+// Usage:
+//   node scripts/build-openai-plugin.mjs              # skills-only ZIP
+//   node scripts/build-openai-plugin.mjs --with-mcp   # also builds
+//       dist/tote-openai-plugin-with-mcp.zip: the same package plus a root
+//       mcp.json declaring Tote's remote MCP server (streamable HTTP, OAuth)
+//       for the portal's "With MCP" route.
 //
 // What it does
 //   1. Copies skills/ and rewrites Claude-specific wording (see TEXT_RULES).
@@ -14,12 +19,14 @@
 //      extensions.com.openai) from .claude-plugin/plugin.json (version,
 //      description, keywords, icon) plus openai/listing.json (listing fields).
 //   5. Leaves out .mcp.json, mcpServers, hooks, commands/, .claude-plugin/ and
-//      every Claude-only manifest field.
+//      every Claude-only manifest field. With --with-mcp, the second ZIP adds
+//      exactly one server in the Agent Plugins mcp.json format.
 //   6. Validates the output and the ZIP layout, and exits non-zero on failure.
 //
 // Package layout follows https://developers.openai.com/plugins/build/plugins
 // and https://developers.openai.com/plugins/deploy/submission
-// (plugin.json, skills/, assets/ at the archive root).
+// (plugin.json, skills/, assets/ and, for the MCP variant, mcp.json at the
+// archive root).
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -33,8 +40,32 @@ const COMMANDS_SRC = path.join(ROOT, 'commands');
 const OVERLAY = path.join(ROOT, 'openai');
 const LISTING = path.join(OVERLAY, 'listing.json');
 const DIST = path.join(ROOT, 'dist');
-const STAGE = path.join(DIST, 'tote-openai-plugin');
-const ZIP = path.join(DIST, 'tote-openai-plugin.zip');
+const VARIANTS = {
+  skills: { stage: path.join(DIST, 'tote-openai-plugin'), zip: path.join(DIST, 'tote-openai-plugin.zip'), withMcp: false },
+  mcp: { stage: path.join(DIST, 'tote-openai-plugin-with-mcp'), zip: path.join(DIST, 'tote-openai-plugin-with-mcp.zip'), withMcp: true },
+};
+// Set per variant by build().
+let STAGE;
+let ZIP;
+let WITH_MCP = false;
+
+// MCP server declaration for the "With MCP" variant (Agent Plugins format,
+// https://developers.openai.com/plugins/build/plugins#bundled-mcp-servers-and-lifecycle-hooks).
+// Tote's OAuth server advertises a registration endpoint, so the client uses
+// dynamic client registration and endpoints come from OAuth discovery.
+const MCP_SCHEMA = 'https://agent-plugins.org/schemas/1.0.0/mcp.schema.json';
+const MCP_SERVER_NAME = 'tote';
+const MCP_URL = 'https://tote.machinecommerce.co/mcp';
+const MCP_CONFIG = {
+  $schema: MCP_SCHEMA,
+  mcpServers: {
+    [MCP_SERVER_NAME]: {
+      type: 'streamable-http',
+      url: MCP_URL,
+      extensions: { 'com.openai': { auth: { type: 'oauth', client: { mode: 'dcr' } } } },
+    },
+  },
+};
 
 const SCHEMA = 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json';
 const ICON_OUT = './assets/icon.png';
@@ -241,7 +272,7 @@ function buildManifest(claude, listing) {
 // Validation
 // ---------------------------------------------------------------------------
 
-const errors = [];
+let errors = [];
 const fail = (msg) => errors.push(msg);
 
 function pngSize(buf) {
@@ -255,9 +286,10 @@ function validateStage(manifest) {
   // Layout: only plugin.json, skills/, assets/ at the root.
   for (const f of files) {
     const top = f.split(path.sep)[0];
-    if (!ALLOWED_TOP_LEVEL.has(top)) fail(`Unexpected top-level entry in package: ${f}`);
+    const isMcpConfig = WITH_MCP && f === 'mcp.json';
+    if (!ALLOWED_TOP_LEVEL.has(top) && !isMcpConfig) fail(`Unexpected top-level entry in package: ${f}`);
     const base = path.basename(f);
-    if (['.mcp.json', 'mcp.json', '.app.json', 'hooks.json', 'marketplace.json'].includes(base)) fail(`Forbidden file in package: ${f}`);
+    if (!isMcpConfig && ['.mcp.json', 'mcp.json', '.app.json', 'hooks.json', 'marketplace.json'].includes(base)) fail(`Forbidden file in package: ${f}`);
     if (/(^|\/)(hooks|commands|agents|\.claude-plugin|\.codex-plugin)\//.test(f.split(path.sep).join('/'))) fail(`Forbidden directory in package: ${f}`);
   }
   if (!files.includes('plugin.json')) fail('plugin.json missing at package root');
@@ -279,6 +311,7 @@ function validateStage(manifest) {
     const lines = fs.readFileSync(path.join(STAGE, f), 'utf8').split('\n');
     lines.forEach((line, i) => {
       for (const [re, what] of banned) {
+        if (WITH_MCP && f === 'mcp.json' && what === 'MCP server configuration') continue;
         if (re.test(line)) fail(`${what}: ${f}:${i + 1}: ${line.trim()}`);
       }
     });
@@ -341,7 +374,26 @@ function validateStage(manifest) {
     else if (size.w !== size.h || size.w < 48 || size.w > 4096) fail(`${p}: icon must be square, 48 to 4096 px (got ${size.w}x${size.h})`);
     if (buf.length > 5 * 1024 * 1024) fail(`${p}: icon larger than 5 MiB`);
   }
+
+  if (WITH_MCP) validateMcp(files);
+  else if (files.some((f) => path.basename(f) === 'mcp.json')) fail('Skills-only build must not contain mcp.json');
   return files;
+}
+
+// The MCP variant must declare exactly Tote's one remote OAuth server.
+function validateMcp(files) {
+  if (!files.includes('mcp.json')) return fail('With-MCP build: mcp.json missing at package root');
+  let cfg;
+  try { cfg = JSON.parse(fs.readFileSync(path.join(STAGE, 'mcp.json'), 'utf8')); } catch (e) { return fail(`mcp.json: invalid JSON (${e.message})`); }
+  if (cfg.$schema !== MCP_SCHEMA) fail(`mcp.json: $schema must be ${MCP_SCHEMA}`);
+  const names = Object.keys(cfg.mcpServers || {});
+  if (names.length !== 1 || names[0] !== MCP_SERVER_NAME) return fail(`mcp.json: must declare exactly one server named "${MCP_SERVER_NAME}" (found: ${names.join(', ') || 'none'})`);
+  const srv = cfg.mcpServers[MCP_SERVER_NAME];
+  if (srv.type !== 'streamable-http') fail('mcp.json: server type must be "streamable-http"');
+  if (srv.url !== MCP_URL) fail(`mcp.json: server url must be ${MCP_URL}`);
+  const auth = srv.extensions?.['com.openai']?.auth;
+  if (auth?.type !== 'oauth') fail('mcp.json: extensions["com.openai"].auth.type must be "oauth"');
+  if (/clientSecret|client_secret"|test_credentials|reviewer_instructions|"command"/.test(JSON.stringify(cfg))) fail('mcp.json: must not contain secrets, reviewer credentials, or a local command');
 }
 
 function validateZip(stageFiles) {
@@ -354,7 +406,9 @@ function validateZip(stageFiles) {
   }
   if (!actual.includes('plugin.json')) fail('ZIP: plugin.json must be at the archive root');
   if (!actual.some((e) => /^skills\/[^/]+\/SKILL\.md$/.test(e))) fail('ZIP: needs at least one skills/<skill-name>/SKILL.md');
+  if (WITH_MCP && !actual.includes('mcp.json')) fail('ZIP: with-MCP build needs mcp.json at the archive root');
   for (const e of actual) {
+    if (WITH_MCP && e === 'mcp.json') continue;
     if (/(^|\/)(\.mcp\.json|mcp\.json|\.app\.json)$/.test(e) || /(^|\/)(hooks|commands|agents|\.claude-plugin)\//.test(e)) fail(`ZIP: forbidden entry ${e}`);
   }
   return actual;
@@ -362,9 +416,10 @@ function validateZip(stageFiles) {
 
 // ---------------------------------------------------------------------------
 
-function main() {
-  const claude = JSON.parse(fs.readFileSync(CLAUDE_MANIFEST, 'utf8'));
-  const listing = JSON.parse(fs.readFileSync(LISTING, 'utf8'));
+function build(variantKey, claude, listing) {
+  ({ stage: STAGE, zip: ZIP, withMcp: WITH_MCP } = VARIANTS[variantKey]);
+  errors = [];
+  warnings.length = 0;
 
   fs.rmSync(STAGE, { recursive: true, force: true });
   fs.rmSync(ZIP, { force: true });
@@ -374,6 +429,7 @@ function main() {
   convertCommands(listing);
   applyOverlay();
   const manifest = buildManifest(claude, listing);
+  if (WITH_MCP) writeFile('mcp.json', `${JSON.stringify(MCP_CONFIG, null, 2)}\n`);
 
   const stageFiles = validateStage(manifest);
   let zipEntries = [];
@@ -384,14 +440,34 @@ function main() {
 
   for (const w of warnings) console.warn(`warning: ${w}`);
   if (errors.length) {
-    console.error(`\nOpenAI plugin build failed with ${errors.length} problem(s):`);
+    fs.rmSync(ZIP, { force: true });
+    console.error(`\nOpenAI plugin build (${variantKey}) failed with ${errors.length} problem(s):`);
     for (const e of errors) console.error(`  - ${e}`);
-    process.exit(1);
+    return false;
   }
 
   log(`Built ${path.relative(ROOT, ZIP)} (${fs.statSync(ZIP).size} bytes, ${zipEntries.length} files)`);
   for (const e of zipEntries) log(`  ${e}`);
-  log('Validation passed: skills-only, no MCP config, no Claude wording, frontmatter OK, layout OK.');
+  log(WITH_MCP
+    ? `Validation passed: one MCP server (${MCP_URL}, OAuth), no Claude wording, frontmatter OK, layout OK.\n`
+    : 'Validation passed: skills-only, no MCP config, no Claude wording, frontmatter OK, layout OK.\n');
+  return true;
+}
+
+function main() {
+  const args = process.argv.slice(2);
+  const unknown = args.filter((a) => a !== '--with-mcp');
+  if (unknown.length) {
+    console.error(`Unknown option(s): ${unknown.join(' ')}\nUsage: node scripts/build-openai-plugin.mjs [--with-mcp]`);
+    process.exit(2);
+  }
+  const claude = JSON.parse(fs.readFileSync(CLAUDE_MANIFEST, 'utf8'));
+  const listing = JSON.parse(fs.readFileSync(LISTING, 'utf8'));
+
+  const variants = args.includes('--with-mcp') ? ['skills', 'mcp'] : ['skills'];
+  let ok = true;
+  for (const v of variants) ok = build(v, claude, listing) && ok;
+  if (!ok) process.exit(1);
 }
 
 main();
