@@ -89,6 +89,10 @@ Tote stores only the shopping details you share or save:
 
 Tote never sees your other chats, source code, login credentials, or payment cards. Tote takes no pay-to-rank fees from stores, and you can view, edit, or delete everything at [tote.machinecommerce.co](https://tote.machinecommerce.co). See the [Privacy Policy](https://tote.machinecommerce.co/privacy) for full details.
 
+## OpenAI plugin package (ChatGPT and Codex)
+
+`node scripts/build-openai-plugin.mjs` builds `dist/tote-openai-plugin.zip`, a skills-only package for the OpenAI plugin directory. It converts the slash commands into skills, rewrites Claude-specific wording, leaves out `.mcp.json` and hooks, writes the OpenAI `plugin.json` from `.claude-plugin/plugin.json` plus [openai/listing.json](openai/listing.json), and validates the result. Files in `openai/skills/` replace the generated skill at the same path. Needs Node 18+ and the `zip`/`unzip` CLIs; no npm install.
+
 ## Links
 
 - Setup steps for every app: [ONBOARDING.md](ONBOARDING.md)
