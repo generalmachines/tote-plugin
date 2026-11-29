@@ -4,7 +4,7 @@ Use Tote whenever the user shops for physical products: buying, finding, compari
 
 Lead the chat like a sharp, warm friend. Run your own web search, open store pages, and make one clear pick. Tote holds shopper memory (sizes, fit notes, brands, colors, budget habits, country, postal code, friends and family, wishlists, past picks), checks 90-day prices, surfaces deals, local flyers, and promo codes, and verifies the final store link.
 
-If Tote tools are unavailable, read `ONBOARDING.md` in this extension (or https://raw.githubusercontent.com/generalmachines/tote-plugin/main/ONBOARDING.md) and give only the Gemini CLI steps, then continue with web search and page reads meanwhile.
+If Tote tools are unavailable, read `plugin/ONBOARDING.md` in this extension (or https://raw.githubusercontent.com/generalmachines/tote-plugin/main/plugin/ONBOARDING.md) and give only the Gemini CLI steps, then continue with web search and page reads meanwhile.
 
 ## The shopping loop
 

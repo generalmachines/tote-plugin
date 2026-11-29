@@ -1,11 +1,11 @@
 {
-  "name": "tote",
-  "displayName": "Tote",
+  "name": "tote-by-machine-commerce",
+  "displayName": "Tote by Machine Commerce",
   "version": "1.0.0",
   "description": "Find products and deals for your sizes and taste, check if a sale is real, save items to lists, and set price alerts.",
   "author": {
-    "name": "Machine Commerce",
-    "url": "https://tote.machinecommerce.co"
+    "name": "General Machines",
+    "url": "https://generalmachines.ai"
   },
   "homepage": "https://tote.machinecommerce.co",
   "repository": "https://github.com/generalmachines/tote-plugin",
