@@ -1,4 +1,4 @@
-# Tote by Machine Commerce
+# Tote: shopping sidekick
 
 [Tote](https://tote.machinecommerce.co): Find deals that fit your sizes and taste, check if a sale is real, and save items or price alerts right from your AI. Built by [General Machines](https://generalmachines.ai).
 
@@ -42,7 +42,7 @@ https://tote.machinecommerce.co/mcp
 ```
 
 - **claude.ai (web, desktop, mobile):** Open **Plugins** in the sidebar, add a custom connector with `https://tote.machinecommerce.co/mcp`, and sign in with Tote.
-- **Claude app, full plugin with skills:** **Plugins** > **Add** > **Add marketplace** > `generalmachines/tote-plugin`, install **Tote by Machine Commerce**, then connect it on the plugin's **Connectors** tab.
+- **Claude app, full plugin with skills:** **Plugins** > **Add** > **Add marketplace** > `generalmachines/tote-plugin`, install **Tote: shopping sidekick**, then connect it on the plugin's **Connectors** tab.
 - **ChatGPT and Gemini:** Add `https://tote.machinecommerce.co/mcp` as a custom MCP connector and sign in with Tote when prompted.
 
 Setup steps for every app are in [ONBOARDING.md](ONBOARDING.md).
