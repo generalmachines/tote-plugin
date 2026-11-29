@@ -16,8 +16,10 @@
 //   3. Applies the checked-in overlay in openai/skills/ (files there replace
 //      the generated ones at the same path).
 //   4. Writes the portable Agent Plugins manifest (root plugin.json with
-//      extensions.com.openai) from .claude-plugin/plugin.json (version,
+//      extensions.com.openai) from plugin/.claude-plugin/plugin.json (version,
 //      description, keywords, icon) plus openai/listing.json (listing fields).
+//      Claude sources live in plugin/. This script stays at the repository
+//      root, outside that folder, so it is not part of the Claude directory submission.
 //   5. Leaves out .mcp.json, mcpServers, hooks, commands/, .claude-plugin/ and
 //      every Claude-only manifest field. With --with-mcp, the second ZIP adds
 //      exactly one server in the Agent Plugins mcp.json format.
@@ -34,9 +36,10 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const CLAUDE_MANIFEST = path.join(ROOT, '.claude-plugin', 'plugin.json');
-const SKILLS_SRC = path.join(ROOT, 'skills');
-const COMMANDS_SRC = path.join(ROOT, 'commands');
+const PLUGIN = path.join(ROOT, 'plugin');
+const CLAUDE_MANIFEST = path.join(PLUGIN, '.claude-plugin', 'plugin.json');
+const SKILLS_SRC = path.join(PLUGIN, 'skills');
+const COMMANDS_SRC = path.join(PLUGIN, 'commands');
 const OVERLAY = path.join(ROOT, 'openai');
 const LISTING = path.join(OVERLAY, 'listing.json');
 const DIST = path.join(ROOT, 'dist');
@@ -239,8 +242,8 @@ function applyOverlay() {
 }
 
 function buildManifest(claude, listing) {
-  if (!claude.icon) throw new Error('.claude-plugin/plugin.json has no icon');
-  writeFile(ICON_OUT, fs.readFileSync(path.resolve(ROOT, claude.icon)));
+  if (!claude.icon) throw new Error('plugin/.claude-plugin/plugin.json has no icon');
+  writeFile(ICON_OUT, fs.readFileSync(path.resolve(PLUGIN, claude.icon)));
   // Allowlist: only portable identity fields are carried over from the
   // Claude manifest. Everything else comes from openai/listing.json.
   const manifest = {

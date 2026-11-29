@@ -1,16 +1,16 @@
 {
   "name": "machine-commerce",
   "owner": {
-    "name": "Machine Commerce",
-    "url": "https://tote.machinecommerce.co"
+    "name": "General Machines",
+    "url": "https://generalmachines.ai"
   },
   "metadata": {
-    "description": "Tote: shopping skills and connector for your AI, from Machine Commerce"
+    "description": "Tote by Machine Commerce: shopping skills and connector for your AI, from General Machines"
   },
   "plugins": [
     {
-      "name": "tote",
-      "source": "./",
+      "name": "tote-by-machine-commerce",
+      "source": "./plugin",
       "description": "Find products and deals for your sizes and taste, check if a sale is real, save items to lists, and set price alerts.",
       "keywords": [
         "shopping",
