@@ -9,7 +9,7 @@
   },
   "plugins": [
     {
-      "name": "tote-by-machine-commerce",
+      "name": "tote",
       "source": "./plugin",
       "description": "Find products and deals for your sizes and taste, check if a sale is real, save items to lists, and set price alerts.",
       "keywords": [

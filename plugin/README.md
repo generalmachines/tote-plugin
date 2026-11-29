@@ -21,14 +21,14 @@ Tote and Claude never buy, sign in to stores, or enter payment details for you. 
 
 ```
 /plugin marketplace add generalmachines/tote-plugin
-/plugin install tote-by-machine-commerce@machine-commerce
+/plugin install tote@machine-commerce
 ```
 
 Or from your shell:
 
 ```bash
 claude plugin marketplace add generalmachines/tote-plugin
-claude plugin install tote-by-machine-commerce@machine-commerce
+claude plugin install tote@machine-commerce
 ```
 
 On the first Tote tool call, Claude opens Tote's sign-in page in your browser (OAuth). No API keys or personal links are stored in this plugin.
@@ -62,10 +62,10 @@ Setup steps for every app are in [ONBOARDING.md](ONBOARDING.md).
 
 ### Slash commands
 
-- `/tote-by-machine-commerce:check-link <url-or-product>`: verify if a pasted link or price is actually a deal.
-- `/tote-by-machine-commerce:find <what-you-want>`: find the best option for a need and budget.
-- `/tote-by-machine-commerce:gift <who-and-budget>`: plan gift ideas for someone.
-- `/tote-by-machine-commerce:real-deal <deal-or-category>`: check if a Black Friday or holiday sale is real.
+- `/tote:check-link <url-or-product>`: verify if a pasted link or price is actually a deal.
+- `/tote:find <what-you-want>`: find the best option for a need and budget.
+- `/tote:gift <who-and-budget>`: plan gift ideas for someone.
+- `/tote:real-deal <deal-or-category>`: check if a Black Friday or holiday sale is real.
 
 ## What data Tote keeps
 

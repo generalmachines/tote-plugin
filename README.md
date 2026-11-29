@@ -8,7 +8,7 @@ The Claude plugin lives in [`plugin/`](plugin/). That folder is what to submit t
 
 ```
 /plugin marketplace add generalmachines/tote-plugin
-/plugin install tote-by-machine-commerce@machine-commerce
+/plugin install tote@machine-commerce
 ```
 
 The marketplace entry points at `./plugin`. Install, skills, and the connector URL are documented in [plugin/README.md](plugin/README.md). The remote MCP server is `https://tote.machinecommerce.co/mcp`.
