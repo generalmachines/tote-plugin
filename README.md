@@ -13,7 +13,7 @@ This repository installs as a Claude Code plugin (8 skills plus 4 slash commands
 - Finds live deal drops and store promo codes across the US, UK, Germany, Canada, and Australia.
 - Compares 2 to 8 products across Tote and live web search, then makes one clear pick with its trade-off.
 - Re-checks live price, stock, size, and return rules before handing you the store link.
-- Runs quiet Deal Watch alerts for items you want to wait on.
+- Runs Deal Watch alerts for items you want to wait on.
 
 Tote and Claude never buy, sign in to stores, or enter payment details for you. You always complete checkout yourself on the store's site.
 
@@ -62,7 +62,7 @@ https://tote.machinecommerce.co/mcp
 ### Skills (trigger automatically when shopping)
 
 - `tote-setup`: when Tote isn't connected, reads [ONBOARDING.md](ONBOARDING.md) and walks you through connecting it in your app.
-- `tote-shopping`: umbrella shopping workflow (context first, search wide, check together, save quietly, verified buy link last).
+- `tote-shopping`: umbrella shopping workflow (context first, search wide, check together, save with `tote_remember`, verified buy link last).
 - `price-check`: checks whether a quoted price or pasted link is a real deal against 90-day history, seller, condition, landed cost, and returns.
 - `compare-and-pick`: compares 2 to 8 products side by side and makes one clear pick with its trade-off.
 - `deal-hunting`: Black Friday, Cyber Monday, live deal drops, local flyers, untested promo codes, and Deal Watch targets.
@@ -88,6 +88,12 @@ Tote stores only the shopping details you share or save:
 - Wishlists, watched items, shortlisted picks, and purchases you confirm.
 
 Tote never sees your other chats, source code, login credentials, or payment cards. Tote takes no pay-to-rank fees from stores, and you can view, edit, or delete everything at [tote.machinecommerce.co](https://tote.machinecommerce.co). See the [Privacy Policy](https://tote.machinecommerce.co/privacy) for full details.
+
+## OpenAI plugin package (ChatGPT and Codex)
+
+`node scripts/build-openai-plugin.mjs` builds `dist/tote-openai-plugin.zip`, a skills-only package for the OpenAI plugin directory. It converts the slash commands into skills, rewrites Claude-specific wording, leaves out `.mcp.json` and hooks, writes the OpenAI `plugin.json` from `.claude-plugin/plugin.json` plus [openai/listing.json](openai/listing.json), and validates the result. Files in `openai/skills/` replace the generated skill at the same path. Needs Node 18+ and the `zip`/`unzip` CLIs; no npm install.
+
+`node scripts/build-openai-plugin.mjs --with-mcp` also builds `dist/tote-openai-plugin-with-mcp.zip`: the same package plus a root `mcp.json` declaring Tote's remote MCP server (`https://tote.machinecommerce.co/mcp`, streamable HTTP, OAuth) for the portal's **With MCP** route.
 
 ## Links
 

@@ -1,0 +1,53 @@
+{
+  "name": "tote",
+  "author": {
+    "name": "Machine Commerce",
+    "email": "founders@generalmachines.ai",
+    "url": "https://tote.machinecommerce.co"
+  },
+  "homepage": "https://tote.machinecommerce.co",
+  "interface": {
+    "displayName": "Tote",
+    "shortDescription": "Shopping memory and deals",
+    "longDescription": "Tote remembers how you shop: your sizes and fit notes, favorite and avoided brands, budget, country, and the people you buy for. Ask for something and Tote finds options that fit, compares stores, and checks whether a sale price is really below what the item usually sells for over the last 90 days. When you pick, it re-checks price, stock, and your size before handing you the store link. Save picks to named lists and set Deal Watches to hear when a price drops. Deal drops, local flyers, and store promo codes cover the US, UK, Germany, Canada, and Australia. Promo codes are labeled untested until you try them at checkout. Tote never buys, signs in, or pays for you; you always check out on the store's own site. Tote is for physical products, not flights, hotels, or services.",
+    "developerName": "Machine Commerce",
+    "category": "Shopping",
+    "capabilities": [
+      "Remember sizes, fit, and taste",
+      "Compare stores",
+      "Check 90-day price history",
+      "Deal Watch price alerts",
+      "Gift planning"
+    ],
+    "websiteURL": "https://tote.machinecommerce.co",
+    "supportURL": "https://tote.machinecommerce.co/support",
+    "privacyPolicyURL": "https://tote.machinecommerce.co/privacy",
+    "termsOfServiceURL": "https://tote.machinecommerce.co/terms",
+    "defaultPrompt": [
+      "Find me daily running shoes under $140 in my size",
+      "Is $279 a good price for Sony WH-1000XM5 headphones?",
+      "Gift ideas for my sister under $60 that arrive by Friday"
+    ]
+  },
+  "publication": {
+    "release_notes": "First release of Tote's shopping skills: find products, compare and pick, check if a price or sale is real, sizes and fit, gift planning, deal hunting, and verified store-link handoff."
+  },
+  "commandSkills": {
+    "find": {
+      "description": "Find the single best product for a need and budget using the shopper's saved sizes and taste plus live store prices. Use when the shopper asks to find, recommend, or shop for a specific kind of product, for example \"find me running shoes under $130\" or \"best air purifier for a small bedroom\". Do not trigger on flights, hotels, services, or non-shopping searches.",
+      "task": "Find the best option for what the shopper wants, using the need, budget, and any details in their message."
+    },
+    "check-link": {
+      "description": "Check whether a pasted product link or a quoted price is actually a good deal and make a buy-now or wait call. Use when the shopper pastes a product URL, or names a product and price, and asks if it is worth it, for example \"is this a good price?\" or \"should I buy this now?\". Do not trigger on stock, crypto, SaaS, or API pricing.",
+      "task": "Check whether the product link or price the shopper shared is a real deal."
+    },
+    "gift": {
+      "description": "Plan gift ideas for a specific person using their saved details, the budget, and the deadline. Use when the shopper asks what to get someone, for example \"gift for my sister under $60\" or \"birthday present for my dad that arrives by Friday\". Do not trigger on event planning or non-shopping requests.",
+      "task": "Plan gift ideas for the person the shopper named, within their budget and deadline."
+    },
+    "real-deal": {
+      "description": "Check whether a holiday or seasonal sale is a real discount, or find live verified deal drops for a category. Use when the shopper asks if a sale, doorbuster, or holiday deal is real, or asks for the best current deals on something, for example \"is this TV deal real?\" or \"real deals on a 65-inch OLED\". Do not trigger on business sales pipelines or B2B software deals.",
+      "task": "Check whether the sale or holiday deal the shopper shared is real, or find real drops for the category they named."
+    }
+  }
+}

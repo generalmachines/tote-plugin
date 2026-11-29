@@ -17,7 +17,7 @@ Keep size and fit preference separate. "M" is not the same as "M, but I like it 
 
 ## Steps
 
-1. **Load memory silently.** Call `tote_context` with `about` set to the garment or footwear type and any new size or fit note in `preferences`. Never re-ask a saved size. Continue in the same turn.
+1. **Load memory first.** Call `tote_context` first (with `about` set to the garment or footwear type) to load saved sizes and preferences, then continue with the request in the same turn. Never re-ask a saved size. When the shopper states a new size or fit note, save it with `tote_remember` `preferences`.
 2. **Filter search by exact size and variant.** Pass `size` and `variant` (such as `{ width: "2E" }` or `{ color: "Navy" }`) to `tote_search`.
 3. **Read the store's own size chart and reviews.** Do not rely on generic US/UK/EU conversion tables. Check garment measurements (chest, length, inseam, or cm/mm foot length) and look for consistent review consensus ("several buyers say half a size small" beats one stray comment).
 4. **Select the exact variant on the page before reading price and stock.** Product-level "In stock" often means only XS or XXL is left. Width is a separate stock SKU: "10" in stock does not mean "10 2E" is in stock. Price also varies by size and color.
@@ -29,7 +29,9 @@ Keep size and fit preference separate. "M" is not the same as "M, but I like it 
 Tool call searching for wide running shoes with saved profile size:
 
 ```json
-tote_context({ "about": "trail running shoes", "preferences": "I need 2E wide fit in running shoes" })
+tote_context({ "about": "trail running shoes" })
+// The shopper said "I always need 2E wide in running shoes": a durable fact, so save it
+tote_remember({ "preferences": "I need 2E wide fit in running shoes" })
 tote_search({ "query": "trail running shoes", "size": "10.5", "variant": { "width": "2E" }, "max_price": 160 })
 tote_check({
   "items": [
@@ -51,7 +53,7 @@ Good reply (text-only):
 
 ## Don't
 
-- Never save someone else's size ("buying a size S for my sister") as the shopper's own size. Keep the recipient in the note (`preferences: "my sister wears S"`).
+- Never save someone else's size ("buying a size S for my sister") as the shopper's own size. Keep the recipient in the note (`tote_remember` `preferences: "my sister wears S"`).
 - Never call an item "in stock" without checking their exact size and width. If you could not verify size stock on the page, add one note: "Check M is in stock before ordering."
 - Never open with a full body-measurement questionnaire. Ask at most one question when it changes the pick.
 - Never ignore final-sale labels on apparel or footwear when sizing is uncertain.

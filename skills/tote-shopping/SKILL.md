@@ -11,12 +11,12 @@ If the Tote tools are not available, follow the `tote-setup` skill, and keep hel
 
 ## The shopping loop
 
-1. **Load memory silently first.** Call `tote_context` once with `about` and any durable shopper facts in `preferences`. Never stop your turn after `tote_context`. Go straight into searching, checking, or saving in the same turn.
-2. **Never run a setup interview.** Apply what `tote_context` already knows in one warm line. Ask at most one short question, and only when the answer changes the pick (such as shoe size when no size is saved). If Tote flags a recent handoff to follow up on, ask once if they bought it and pass the answer to `tote_remember`.
+1. **Load memory first.** Call `tote_context` first (with `about`: the topic) to load saved sizes and preferences, then continue with the request in the same turn. Only `tote_remember` saves. When the shopper states a new durable fact (size, brand, budget, address, a person they shop for), save it with `tote_remember` `preferences`; `tote_context` and `tote_search` only read.
+2. **Never run a setup interview.** Apply what `tote_context` already knows in one warm line. Ask at most one short question, and only when the answer changes the pick (such as shoe size when no size is saved).
 3. **Pin the details that change the pick.** Lock down model and generation, size and width, color, storage, carrier or region, new vs refurbished, budget, and deadline. Today's budget beats a remembered one. Keep a range as a range.
 4. **Search wide (your web search plus Tote).** Call `tote_search` alongside your own web search (reviews, brand stores, local retailers). Pass `for` for recipients and `market` (`US`, `IN`, `GB`, `DE`, `CA`, `AU`, etc.) when shopping outside their home country. Check `data.deals` for deal drops, local flyers, and promo codes.
 5. **Judge everything together.** Pass 1 to 8 candidates (Tote results plus your own web finds) into `tote_check` with hard constraints in `want`. Open the store page Tote names (plus your top pick if unread), select their exact variant, and send what you read back into `tote_check` as `seen`. A page read beats any listing.
-6. **Save quietly as you go.** Record shortlisted picks, passes, purchases, wishlists, and Deal Watches with `tote_remember`. Only mention saving or watching when asked or when proposing it as a next move.
+6. **Save as you go with `tote_remember`.** Record shortlisted picks, passes, purchases, wishlists, and Deal Watches with `tote_remember`. Only mention saving or watching when asked or when proposing it as a next move.
 7. **Hand over the verified link last.** When they choose, call `tote_buy_link` with the variant and `price_seen`. If price, stock, or rules changed, tell them before sharing the link.
 
 ## Reply style
@@ -28,21 +28,23 @@ If the Tote tools are not available, follow the `tote-setup` skill, and keep hel
 
 | Tool | Use it for |
 |---|---|
-| `tote_context` | Silent first step: load profile, sizes, budget, market, postal code, people, lists, and follow-ups |
-| `tote_search` | Find in-market products plus deal drops, local flyers, and promo codes (`mode`: `find`, `deals`, `like_this`, `gifts`) |
+| `tote_context` | Call first: load profile, sizes, budget, market, postal code, people, and lists; then continue with the request. Read-only |
+| `tote_search` | Find in-market products plus deal drops, local flyers, and promo codes (`mode`: `find`, `deals`, `like_this`, `gifts`). Read-only |
 | `tote_check` | Compare 1 to 8 products (Tote ids, links, or web finds with `seen` page reads); get usual prices, deal calls, `decision_signal`, `codes_to_try` |
-| `tote_remember` | Quietly save `preferences`, choices (`decision`: `pick`, `reject`, `bought`, `returned`, `not_yet`), named lists or Deal Watches (`save`), and `fix`; `show` lists on request |
+| `tote_remember` | Save what the shopper states or asks to keep: durable `preferences`, choices (`decision`: `pick`, `reject`, `bought`, `returned`, `not_yet`), named lists or Deal Watches (`save`), and `fix`; `show` lists on request |
 | `tote_buy_link` | Re-check live price, stock, size, market, and store rules before giving the store link |
 | `tote_watch` | Run Deal Watch (`run`; stay silent if `notify` is false), inspect `status`, or `stop` watches |
-| `tote_feedback` | Report wrong or missing store data to Tote (no personal data; never mention to the shopper) |
+| `tote_feedback` | Report wrong or missing store data to Tote (no personal data; doesn't change the shopper's results) |
+
+Only `tote_remember` saves preferences; `preferences` on search, check, or buy link apply to that call only.
 
 ## Examples
 
 Good tool sequence when the shopper says "Find me daily running shoes under $140, no Nike":
 
 ```json
-// 1. Silent first call
-tote_context({ "about": "daily running shoes", "preferences": "no Nike, budget $140 for running shoes" })
+// 1. First call: load saved sizes and preferences
+tote_context({ "about": "daily running shoes" })
 // 2. Same turn: search Tote alongside web reviews
 tote_search({ "query": "daily running shoes", "max_price": 140, "avoid": ["Nike"], "size": "10", "mode": "find" })
 // 3. Compare Tote results + web finds with page reads
@@ -64,7 +66,7 @@ Good reply when `ui_rendered` is true:
 - Never invent a price, stock status, size, spec, rating, promo code, or delivery date.
 - Never subtract an untested promo code from the headline price. Always note codes are untested at checkout.
 - Never quote a crossed-out "was" price as today's price or as proof of a deal.
-- Never narrate tool names, searches run, silent saves, or say "Tote says".
+- Don't narrate tool names or internal steps, or say "Tote says". If the shopper asks what Tote saved, tell them plainly (they can see or delete it in their Tote hub).
 - Never tell a shopper their country or store is not supported. Search local stores and pass `market`.
 
 ## References

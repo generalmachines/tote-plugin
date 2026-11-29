@@ -5,7 +5,7 @@ description: Hunt real sales, Black Friday and Cyber Monday deals, live deal dro
 
 # Hunt real deals without falling for fake sales
 
-Separate genuine markdowns from inflated holiday "was" prices. Use Tote's deals intel alongside your own web search, verify real prices on store pages, and set quiet Deal Watches when waiting beats buying today.
+Separate genuine markdowns from inflated holiday "was" prices. Use Tote's deals intel alongside your own web search, verify real prices on store pages, and set Deal Watches when waiting beats buying today.
 
 ## Where Tote deals intel works
 
@@ -13,7 +13,7 @@ Live deal drops (`data.deals.drops`), promo codes (`codes_to_try` / `data.deals.
 
 ## Steps
 
-1. **Load memory silently.** Call `tote_context` with `about` (the sale, category, or item) and any new durable facts (like postal code or budget) in `preferences`. Keep going in the same turn.
+1. **Load memory first.** Call `tote_context` first (with `about`: the sale, category, or item) to load saved sizes and preferences, then continue with the request in the same turn. If the shopper states a new durable fact (like a postal code), save it with `tote_remember` `preferences`.
 2. **Pull live deals, flyers, and codes.** Call `tote_search` with `mode: "deals"` (or `mode: "find"` for a specific item) alongside your own web search. Inspect:
    - `data.deals.drops`: live markdowns from public deal listings. Treat as leads until you open the store page.
    - `data.deals.local_flyers`: nearby weekly circular specials. Note `valid_until` dates and local store availability.
@@ -32,7 +32,7 @@ Live deal drops (`data.deals.drops`), promo codes (`codes_to_try` / `data.deals.
 Tool calls for Black Friday headphones deals under $250:
 
 ```json
-tote_context({ "about": "Black Friday noise-cancelling headphones", "preferences": "budget $250" })
+tote_context({ "about": "Black Friday noise-cancelling headphones" })
 tote_search({ "query": "noise cancelling headphones", "mode": "deals", "max_price": 250, "market": "US" })
 // If they want to wait for a drop:
 tote_remember({ "save": { "item": "prod-sony-xm5", "watch": true, "target_price": 249, "list": "Black Friday" } })
